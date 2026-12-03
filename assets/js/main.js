@@ -286,7 +286,7 @@ function applyDiscordData(data) {
   function update() {
     if (!isPlaying) return;
 
-    // Efeito de rastro leve em vez de limpar tudo instantaneamente (traz sensação de fluidez)
+    // Limpa o quadro anterior antes de redesenhar os flocos
     ctx.clearRect(0, 0, width, height);
 
     for (const flake of flakes) {
@@ -308,11 +308,13 @@ function applyDiscordData(data) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          canvas.style.opacity = '1';
           if (!isPlaying) {
             isPlaying = true;
             update();
           }
         } else {
+          canvas.style.opacity = '0';
           isPlaying = false;
           cancelAnimationFrame(animationId);
         }
@@ -347,7 +349,7 @@ const optimizeVideos = () => {
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.play();
+        entry.target.play().catch(() => {});
       } else {
         entry.target.pause();
       }
