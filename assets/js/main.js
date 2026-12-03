@@ -86,10 +86,11 @@ function applyDiscordData(data) {
   const activityEl   = document.getElementById('ds-activity');
   const devicesEl    = document.getElementById('ds-devices');
 
-  devicesEl.innerHTML = '';
-  if (data.active_on_discord_desktop) devicesEl.innerHTML += iconDesktop;
-  if (data.active_on_discord_mobile)  devicesEl.innerHTML += iconMobile;
-  if (data.active_on_discord_web)     devicesEl.innerHTML += iconWeb;
+  const deviceIcons = [];
+  if (data.active_on_discord_desktop) deviceIcons.push(iconDesktop);
+  if (data.active_on_discord_mobile)  deviceIcons.push(iconMobile);
+  if (data.active_on_discord_web)     deviceIcons.push(iconWeb);
+  devicesEl.innerHTML = deviceIcons.join('');
 
   if (data.discord_user.avatar) {
     const isAnimated = data.discord_user.avatar.startsWith('a_');
@@ -130,31 +131,66 @@ function applyDiscordData(data) {
 
 (function connectLanyard() {
   let heartbeatInterval;
+  let reconnectTimeout;
+  let unavailableTimeout;
+  let reconnectAttempts = 0;
+
+  function showUnavailableStatus() {
+    const nameEl = document.getElementById('ds-name');
+    const activityEl = document.getElementById('ds-activity');
+    const indicator = document.getElementById('ds-indicator');
+    const devicesEl = document.getElementById('ds-devices');
+
+    if (nameEl) nameEl.textContent = 'Status indisponível';
+    if (activityEl) activityEl.textContent = 'Não foi possível conectar ao Discord';
+    if (indicator) indicator.className = 'ds-indicator offline';
+    if (devicesEl) devicesEl.replaceChildren();
+  }
+
+  function scheduleUnavailableStatus() {
+    clearTimeout(unavailableTimeout);
+    unavailableTimeout = setTimeout(showUnavailableStatus, 6000);
+  }
 
   function connect() {
     const ws = new WebSocket('wss://api.lanyard.rest/socket');
 
     ws.addEventListener('message', (event) => {
-      const msg = JSON.parse(event.data);
+      let msg;
+      try {
+        msg = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+
       if (msg.op === 1) {
+        clearInterval(heartbeatInterval);
         heartbeatInterval = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: 3 }));
         }, msg.d.heartbeat_interval);
         ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: DISCORD_ID } }));
       }
       if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+        clearTimeout(unavailableTimeout);
+        reconnectAttempts = 0;
         applyDiscordData(msg.d);
       }
     });
 
     ws.addEventListener('close', () => {
       clearInterval(heartbeatInterval);
-      setTimeout(connect, 5000);
+      scheduleUnavailableStatus();
+
+      const reconnectDelay = Math.min(1000 * (2 ** reconnectAttempts), 30000);
+      reconnectAttempts += 1;
+      clearTimeout(reconnectTimeout);
+      reconnectTimeout = setTimeout(connect, reconnectDelay);
     });
 
     ws.addEventListener('error', () => ws.close());
   }
 
+  scheduleUnavailableStatus();
   connect();
 })();
 
