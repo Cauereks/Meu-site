@@ -170,14 +170,21 @@
 /* --- Mobile --- */
 @media (max-width: 600px) {
   #snow-mascot {
-    bottom: 14px;
-    right: 14px;
-    width: 54px;
+    display: none;
   }
 
   .mascot-tooltip {
     bottom: 66px;
     font-size: 12px;
     padding: 6px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snow-mascot,
+  #snow-mascot *,
+  .mascot-tooltip {
+    animation: none !important;
+    transition: none !important;
   }
 }

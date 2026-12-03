@@ -42,6 +42,65 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
+/* ===== Destaque da seção ativa na navegação ===== */
+const navSectionLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+const visibleNavTargets = new Map();
+let preferredNavTarget = 'inicio';
+
+function setActiveNavLink(targetId) {
+  navSectionLinks.forEach(link => {
+    const isActive = link.getAttribute('href') === `#${targetId}`;
+    link.classList.toggle('is-active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+navSectionLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    preferredNavTarget = link.getAttribute('href').slice(1);
+    setActiveNavLink(preferredNavTarget);
+  });
+});
+
+const navTargets = navSectionLinks
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+if (navTargets.length) {
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        visibleNavTargets.set(entry.target.id, entry.intersectionRatio);
+      } else {
+        visibleNavTargets.delete(entry.target.id);
+      }
+    });
+
+    if (!visibleNavTargets.size) return;
+
+    const highestRatio = Math.max(...visibleNavTargets.values());
+    const candidates = [...visibleNavTargets]
+      .filter(([, ratio]) => Math.abs(ratio - highestRatio) < 0.01)
+      .map(([id]) => id);
+    const activeTarget = candidates.includes(preferredNavTarget)
+      ? preferredNavTarget
+      : candidates[0];
+
+    preferredNavTarget = activeTarget;
+    setActiveNavLink(activeTarget);
+  }, {
+    rootMargin: '-15% 0px -45% 0px',
+    threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+  });
+
+  navTargets.forEach(target => navObserver.observe(target));
+  setActiveNavLink(preferredNavTarget);
+}
+
 /* ===== Funcionalidade: Copiar Mira CS2 e Valorant ===== */
 function setupCopyButton(btnId, codeId, feedbackId) {
   const btn = document.getElementById(btnId);

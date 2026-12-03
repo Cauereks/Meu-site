@@ -24,7 +24,9 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&amp;display=swap&amp;text=%E3%82%BA%E3%83%96%E3%83%BC%E3%82%B8%E3%83%B3"
     rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="images/snowflake.svg" />
@@ -44,10 +46,11 @@
     <div class="container header__inner">
       <a class="logo" href="#inicio" aria-label="Voltar ao início">Zuboozin</a>
       <nav class="nav" id="nav-principal" aria-label="Principal">
-        <a href="#setup">Setup</a>
-        <a href="#sociais">Sociais</a>
+        <a href="#inicio">Início</a>
         <a href="#cs2">CS2</a>
         <a href="#valorant">Valorant</a>
+        <a href="#setup">Setup</a>
+        <a href="#sociais">Sociais</a>
 
         <button id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar Tema">
           <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -142,6 +145,14 @@
                 <dd>1200</dd>
               </div>
               <div class="cs2wb-row">
+                <dt>eDPI</dt>
+                <dd>3000</dd>
+              </div>
+              <div class="cs2wb-row">
+                <dt>CM/360°</dt>
+                <dd>13,85 cm</dd>
+              </div>
+              <div class="cs2wb-row">
                 <dt>RESOLUTION</dt>
                 <dd>1280×960 (Stretched)</dd>
               </div>
@@ -183,6 +194,14 @@
                 <dd>1200</dd>
               </div>
               <div class="cs2wb-row">
+                <dt>eDPI</dt>
+                <dd>1200</dd>
+              </div>
+              <div class="cs2wb-row">
+                <dt>CM/360°</dt>
+                <dd>10,89 cm</dd>
+              </div>
+              <div class="cs2wb-row">
                 <dt>RESOLUTION</dt>
                 <dd>1280×960 (Stretched)</dd>
               </div>
@@ -217,6 +236,7 @@
       <div class="container setup__container">
         <div class="section__head">
           <h2>Setup (Compacto)</h2>
+          <p class="setup-updated">Última atualização: <time datetime="2026-12-03">03/12/2026</time></p>
         </div>
         <div class="setup-compact">
           <article class="sc-card">
@@ -228,7 +248,8 @@
               </span>
               <h3 class="sc-title">CPU</h3>
             </header>
-            <p class="sc-main">AMD Ryzen 7 7800X3D</p>
+            <p class="sc-main"><a class="product-link" href="https://www.google.com/search?q=AMD+Ryzen+7+7800X3D"
+                target="_blank" rel="noopener noreferrer">AMD Ryzen 7 7800X3D</a></p>
           </article>
           <article class="sc-card">
             <header class="sc-head">
@@ -239,7 +260,9 @@
               </span>
               <h3 class="sc-title">GPU</h3>
             </header>
-            <p class="sc-main">GIGABYTE GeForce RTX 4070 Ti SUPER AERO OC</p>
+            <p class="sc-main"><a class="product-link"
+                href="https://www.google.com/search?q=GIGABYTE+GeForce+RTX+4070+Ti+SUPER+AERO+OC" target="_blank"
+                rel="noopener noreferrer">GIGABYTE GeForce RTX 4070 Ti SUPER AERO OC</a></p>
           </article>
           <article class="sc-card">
             <header class="sc-head">
@@ -250,7 +273,9 @@
               </span>
               <h3 class="sc-title">Memória</h3>
             </header>
-            <p class="sc-main">32GB (2x16GB) Kingston DDR5</p>
+            <p class="sc-main"><a class="product-link"
+                href="https://www.google.com/search?q=32GB+2x16GB+Kingston+DDR5" target="_blank"
+                rel="noopener noreferrer">32GB (2x16GB) Kingston DDR5</a></p>
           </article>
           <article class="sc-card">
             <header class="sc-head">
@@ -262,8 +287,10 @@
               <h3 class="sc-title">Monitores</h3>
             </header>
             <ul class="sc-list">
-              <li>ZOWIE XL2546X+ 280Hz <em>(Principal)</em></li>
-              <li>ASUS VG248 165Hz <em>(Secundário)</em></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=ZOWIE+XL2546X%2B+280Hz"
+                  target="_blank" rel="noopener noreferrer">ZOWIE XL2546X+ 280Hz</a> <em>(Principal)</em></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=ASUS+VG248+165Hz" target="_blank"
+                  rel="noopener noreferrer">ASUS VG248 165Hz</a> <em>(Secundário)</em></li>
             </ul>
           </article>
           <article class="sc-card">
@@ -275,7 +302,9 @@
               </span>
               <h3 class="sc-title">Placa‑mãe</h3>
             </header>
-            <p class="sc-main">ASRock X870 Steel Legend WiFi</p>
+            <p class="sc-main"><a class="product-link"
+                href="https://www.google.com/search?q=ASRock+X870+Steel+Legend+WiFi" target="_blank"
+                rel="noopener noreferrer">ASRock X870 Steel Legend WiFi</a></p>
           </article>
           <article class="sc-card">
             <header class="sc-head">
@@ -287,9 +316,12 @@
               <h3 class="sc-title">Armazenamento</h3>
             </header>
             <ul class="sc-list">
-              <li>Kingston NV3 1TB M.2 NVMe</li>
-              <li>Kingston NV2 1TB M.2 NVMe</li>
-              <li>SanDisk SSD Plus 250GB (SATA)</li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Kingston+NV3+1TB+M.2+NVMe"
+                  target="_blank" rel="noopener noreferrer">Kingston NV3 1TB M.2 NVMe</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Kingston+NV2+1TB+M.2+NVMe"
+                  target="_blank" rel="noopener noreferrer">Kingston NV2 1TB M.2 NVMe</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=SanDisk+SSD+Plus+250GB+SATA"
+                  target="_blank" rel="noopener noreferrer">SanDisk SSD Plus 250GB (SATA)</a></li>
             </ul>
           </article>
           <article class="sc-card">
@@ -302,9 +334,12 @@
               <h3 class="sc-title">Áudio</h3>
             </header>
             <ul class="sc-list">
-              <li>Microfone Fifine AM8 White</li>
-              <li>IEM Truthear Crinacle Zero Blue 2</li>
-              <li>Headset HyperX Cloud II Wireless</li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Microfone+Fifine+AM8+White"
+                  target="_blank" rel="noopener noreferrer">Microfone Fifine AM8 White</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Truthear+Crinacle+Zero+Blue+2"
+                  target="_blank" rel="noopener noreferrer">IEM Truthear Crinacle Zero Blue 2</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=HyperX+Cloud+II+Wireless"
+                  target="_blank" rel="noopener noreferrer">Headset HyperX Cloud II Wireless</a></li>
             </ul>
           </article>
           <article class="sc-card">
@@ -316,7 +351,8 @@
               </span>
               <h3 class="sc-title">Teclado</h3>
             </header>
-            <p class="sc-main">Wooting 80HE</p>
+            <p class="sc-main"><a class="product-link" href="https://www.google.com/search?q=Wooting+80HE"
+                target="_blank" rel="noopener noreferrer">Wooting 80HE</a></p>
           </article>
           <article class="sc-card">
             <header class="sc-head">
@@ -328,8 +364,10 @@
               <h3 class="sc-title">Mouse & Pad</h3>
             </header>
             <ul class="sc-list">
-              <li>Arbiter Akitsu Medium White (Nº 1379)</li>
-              <li>Kanami Minami Glasspad (Nº 0069)</li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Arbiter+Akitsu+Medium+White"
+                  target="_blank" rel="noopener noreferrer">Arbiter Akitsu Medium White (Nº 1379)</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Kanami+Minami+Glasspad"
+                  target="_blank" rel="noopener noreferrer">Kanami Minami Glasspad (Nº 0069)</a></li>
             </ul>
           </article>
           <article class="sc-card">
@@ -342,8 +380,10 @@
               <h3 class="sc-title">Streaming</h3>
             </header>
             <ul class="sc-list">
-              <li>Elgato Stream Neo White</li>
-              <li>Logitech BRIO 500 White</li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Elgato+Stream+Neo+White"
+                  target="_blank" rel="noopener noreferrer">Elgato Stream Neo White</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Logitech+BRIO+500+White"
+                  target="_blank" rel="noopener noreferrer">Logitech BRIO 500 White</a></li>
             </ul>
           </article>
           <article class="sc-card">
@@ -355,7 +395,9 @@
               </span>
               <h3 class="sc-title">Gabinete</h3>
             </header>
-            <p class="sc-main">Lian Li O11 Vision White</p>
+            <p class="sc-main"><a class="product-link"
+                href="https://www.google.com/search?q=Lian+Li+O11+Vision+White" target="_blank"
+                rel="noopener noreferrer">Lian Li O11 Vision White</a></p>
           </article>
           <article class="sc-card">
             <header class="sc-head">
@@ -367,9 +409,12 @@
               <h3 class="sc-title">Cooling</h3>
             </header>
             <ul class="sc-list">
-              <li>Water Cooler Lian Li Galahad II TRINITY</li>
-              <li>Lian Li UNI FAN SL120 V2</li>
-              <li>Lian Li UNI FAN AL V2</li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Lian+Li+Galahad+II+TRINITY"
+                  target="_blank" rel="noopener noreferrer">Water Cooler Lian Li Galahad II TRINITY</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Lian+Li+UNI+FAN+SL120+V2"
+                  target="_blank" rel="noopener noreferrer">Lian Li UNI FAN SL120 V2</a></li>
+              <li><a class="product-link" href="https://www.google.com/search?q=Lian+Li+UNI+FAN+AL+V2"
+                  target="_blank" rel="noopener noreferrer">Lian Li UNI FAN AL V2</a></li>
             </ul>
           </article>
           <article class="sc-card">
@@ -381,7 +426,9 @@
               </span>
               <h3 class="sc-title">Controle</h3>
             </header>
-            <p class="sc-main">8Bitdo Ultimate Wireless White</p>
+            <p class="sc-main"><a class="product-link"
+                href="https://www.google.com/search?q=8Bitdo+Ultimate+Wireless+White" target="_blank"
+                rel="noopener noreferrer">8Bitdo Ultimate Wireless White</a></p>
           </article>
         </div>
       </div>
