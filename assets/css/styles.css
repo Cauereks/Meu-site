@@ -540,6 +540,67 @@ body {
   hyphens: auto;
 }
 
+.wooting-profile {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sc-border);
+}
+
+.wooting-profile__label {
+  margin: 0;
+  color: var(--sc-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.wooting-profile__code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wooting-profile__code code {
+  min-width: 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  color: var(--sc-text);
+  font-size: 10px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.wooting-profile__code .btn-copy {
+  flex: 0 0 auto;
+}
+
+.wooting-profile__feedback {
+  min-height: 18px;
+  margin: 0;
+  text-align: left;
+  font-size: 11px;
+}
+
+.wooting-profile__link {
+  width: fit-content;
+  color: var(--sc-accent);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.wooting-profile__link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 .sc-list {
   list-style: none;
   margin: 0;

@@ -102,7 +102,7 @@ if (navTargets.length) {
 }
 
 /* ===== Funcionalidade: Copiar Mira CS2 e Valorant ===== */
-function setupCopyButton(btnId, codeId, feedbackId) {
+function setupCopyButton(btnId, codeId, feedbackId, successMessage = 'Código da mira copiado!') {
   const btn = document.getElementById(btnId);
   const code = document.getElementById(codeId);
   const feedback = document.getElementById(feedbackId);
@@ -111,7 +111,7 @@ function setupCopyButton(btnId, codeId, feedbackId) {
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(code.textContent.trim());
-        feedback.textContent = "✓ Código da mira copiado!";
+        feedback.textContent = `✓ ${successMessage}`;
         feedback.style.color = "#10b981"; // Verde
         feedback.classList.add('show');
 
@@ -127,6 +127,12 @@ function setupCopyButton(btnId, codeId, feedbackId) {
 
 setupCopyButton('btn-copy-crosshair', 'cs2wb-crosshair', 'cs2wb-feedback');
 setupCopyButton('btn-copy-val', 'val-crosshair', 'val-feedback');
+setupCopyButton(
+  'btn-copy-wooting',
+  'wooting-profile-code',
+  'wooting-profile-feedback',
+  'Perfil Wootility copiado!'
+);
 
 /* ===== Integração com Lanyard (Discord Status via WebSocket) ===== */
 const DISCORD_ID = '310952599757127681';
