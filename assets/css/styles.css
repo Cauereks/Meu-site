@@ -838,6 +838,7 @@ body {
 }
 
 .hero__avatar--boundary {
+  display: block;
   width: clamp(200px, 25vw, 350px); 
   height: auto;
   opacity: 0.95;
@@ -854,11 +855,20 @@ body {
 
 @media (max-width: 900px) {
   .hero__avatar-container--boundary {
-    position: relative;
+    position: absolute;
+    left: 50%;
     right: auto;
-    bottom: auto;
-    margin-top: 30px;
-    margin-bottom: -40px; 
+    bottom: 0;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .hero__avatar-container--boundary:hover {
+    transform: translateX(-50%);
+  }
+
+  .hero__avatar--boundary {
+    width: clamp(180px, 52vw, 230px);
   }
 }
 
