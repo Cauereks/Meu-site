@@ -154,7 +154,9 @@ function playFreezeTransition(section) {
 }
 
 function initSectionFreeze() {
-  const sections = document.querySelectorAll('.section');
+  // O Setup já tem vídeo e overlay próprios; a faixa de cristais ali surgia
+  // abruptamente na primeira rolagem e competia com o fundo da seção.
+  const sections = document.querySelectorAll('.section:not(.setup-video-section)');
   const seen     = new Set();
 
   sections.forEach(s => {
