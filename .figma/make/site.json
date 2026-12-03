@@ -1,0 +1,10 @@
+{
+  "description": "Apresenta o site pessoal de Cauê com vídeos, tema claro ou escuro e efeitos visuais de neve, oferecendo uma experiência envolvente aos visitantes.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
