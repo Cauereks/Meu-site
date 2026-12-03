@@ -56,15 +56,17 @@ function generateIceCanvas(w, h) {
 
 function initCardIce() {
   const cards = document.querySelectorAll('.cs2wb-card, .sc-card, .social-card');
+  const textures = [
+    generateIceCanvas(420, 320).toDataURL('image/png'),
+    generateIceCanvas(420, 320).toDataURL('image/png'),
+  ];
 
-  cards.forEach(card => {
+  cards.forEach((card, index) => {
     const overlay = document.createElement('div');
     overlay.className = 'ice-overlay';
     overlay.setAttribute('aria-hidden', 'true');
-
-    const canvas = generateIceCanvas(420, 320);
-    canvas.className = 'ice-crack-canvas';
-    overlay.appendChild(canvas);
+    overlay.style.backgroundImage = `url("${textures[index % textures.length]}")`;
+    overlay.style.backgroundSize = 'cover';
     card.appendChild(overlay);
   });
 }
@@ -316,15 +318,10 @@ function createMascot() {
   });
 }
 
-function checkSpotifyState() {
-  const activityEl = document.getElementById('ds-activity');
-  if (!activityEl) return;
-
-  const isSpotify = activityEl.textContent.toLowerCase().startsWith('ouvindo:');
-
-  if (isSpotify && mascotState === MASCOT_STATES.IDLE) {
+function updateMascotSpotifyState(isListeningToSpotify) {
+  if (isListeningToSpotify && mascotState === MASCOT_STATES.IDLE) {
     setMascotState(MASCOT_STATES.DANCING);
-  } else if (!isSpotify && mascotState === MASCOT_STATES.DANCING) {
+  } else if (!isListeningToSpotify && mascotState === MASCOT_STATES.DANCING) {
     setMascotState(MASCOT_STATES.IDLE);
   }
 }
@@ -334,14 +331,20 @@ function checkSpotifyState() {
    INIT
    =================================================== */
 document.addEventListener('DOMContentLoaded', () => {
-  initCardIce();
-  initSectionFreeze();
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    initCardIce();
+    initSectionFreeze();
+  }
   createMascot();
 
   ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(evt => {
     document.addEventListener(evt, resetSleepTimer, { passive: true });
   });
   resetSleepTimer();
+});
 
-  setInterval(checkSpotifyState, 5000);
+window.addEventListener('discord-presence-updated', event => {
+  updateMascotSpotifyState(event.detail.isListeningToSpotify);
 });

@@ -1,5 +1,7 @@
 // Atualiza ano do rodapé
 const yearEl = document.getElementById('year');
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
@@ -36,7 +38,10 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({
+          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+          block: 'start',
+        });
       }
     }
   });
@@ -167,8 +172,9 @@ function applyDiscordData(data) {
   nameEl.textContent = data.discord_user.display_name || data.discord_user.username;
   indicator.className = `ds-indicator ${data.discord_status}`;
 
+  const isListeningToSpotify = Boolean(data.listening_to_spotify && data.spotify);
   let activityText = 'Apenas cochilando';
-  if (data.listening_to_spotify && data.spotify) {
+  if (isListeningToSpotify) {
     activityText = `Ouvindo: ${data.spotify.artist} - ${data.spotify.song}`;
   } else if (data.activities && data.activities.length > 0) {
     const main = data.activities.find(a => a.type !== 4);
@@ -186,6 +192,9 @@ function applyDiscordData(data) {
   }
 
   activityEl.textContent = activityText;
+  window.dispatchEvent(new CustomEvent('discord-presence-updated', {
+    detail: { isListeningToSpotify },
+  }));
 }
 
 (function connectLanyard() {
@@ -204,6 +213,9 @@ function applyDiscordData(data) {
     if (activityEl) activityEl.textContent = 'Não foi possível conectar ao Discord';
     if (indicator) indicator.className = 'ds-indicator offline';
     if (devicesEl) devicesEl.replaceChildren();
+    window.dispatchEvent(new CustomEvent('discord-presence-updated', {
+      detail: { isListeningToSpotify: false },
+    }));
   }
 
   function scheduleUnavailableStatus() {
@@ -260,6 +272,10 @@ function applyDiscordData(data) {
 (function advancedSnowEffect() {
   const canvas = document.getElementById('snow');
   if (!canvas) return;
+  if (reducedMotionQuery.matches) {
+    canvas.hidden = true;
+    return;
+  }
   const ctx = canvas.getContext('2d');
 
   let width, height;
@@ -440,11 +456,27 @@ function applyDiscordData(data) {
 /* ===== Otimização de Vídeos (Play/Pause no Scroll) ===== */
 const optimizeVideos = () => {
   const allVideos = document.querySelectorAll('video');
+  const saveDataEnabled = navigator.connection?.saveData === true;
+  const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
+  const shouldLoadVideos = !reducedMotionQuery.matches && !saveDataEnabled && !isMobileViewport;
+
+  if (!shouldLoadVideos) {
+    allVideos.forEach(video => video.pause());
+    return;
+  }
 
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.play().catch(() => {});
+        const video = entry.target;
+        if (video.dataset.loaded !== 'true') {
+          video.querySelectorAll('source[data-src]').forEach(source => {
+            source.src = source.dataset.src;
+          });
+          video.dataset.loaded = 'true';
+          video.load();
+        }
+        video.play().catch(() => {});
       } else {
         entry.target.pause();
       }
